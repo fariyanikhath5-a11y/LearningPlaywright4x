@@ -1,0 +1,27 @@
+import { test, expect } from '@playwright/test';
+
+test('test', async ({ page }) => {
+  await page.goto('https://app.thetestingacademy.com/playwright/ttacart/');
+  await page.locator('[data-test="password"]').click();
+  await page.locator('[data-test="username"]').click();
+  await page.locator('[data-test="username"]').fill('standard_user');
+  await page.locator('[data-test="username"]').press('Tab');
+  await page.locator('[data-test="password"]').fill('tta_secret');
+  await page.locator('[data-test="login-button"]').click();
+  await page.locator('[data-test="primary-header"]').getByText('TTACart').hover();
+  await expect(page.locator('[data-test="primary-header"]').getByText('TTACart')).toBeVisible();
+});
+
+/* to verify the error message for invalid credentials, you can use the following code snippet:
+import { test, expect } from '@playwright/test';
+
+test('test', async ({ page }) => {
+  await page.goto('https://app.thetestingacademy.com/playwright/ttacart/');
+  await page.locator('[data-test="username"]').click();
+  await page.locator('[data-test="username"]').fill('admin');
+  await page.locator('[data-test="password"]').click();
+  await page.locator('[data-test="password"]').fill('password123');
+  await page.locator('[data-test="login-button"]').click();
+  await expect(page.locator('[data-test="error"]')).toContainText('Epic sadface: Username and password do not match any user in this service');
+}); */
+
