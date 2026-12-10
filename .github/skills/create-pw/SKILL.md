@@ -1,9 +1,9 @@
 ---
-name: create
-description: Alias for creating a Playwright Test scaffold with a chosen test title.
+name: create-pw
+description: Create a Playwright Test scaffold using the requested test title.
+disable-model-invocation: true
 argument-hint: Test title, for example "Verify the page loaded"
 ---
-
 Create a Playwright test scaffold in the active editor using this exact structure, replacing only the test title with `$ARGUMENTS`:
 
 ```ts

@@ -16,3 +16,7 @@ async function run(){
 }
 
 run();
+
+// Remember:
+// playwright → Playwright Library (standalone scripts). hence o/p is no tests found for 2 and 3rd test cases file.
+// @playwright/test → Playwright Test Runner (test cases using test() and expect()).
